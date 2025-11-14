@@ -1,0 +1,223 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+
+namespace CafeC__2
+{
+    internal class Program
+    {
+        List<string> produce = new List<string>();
+        List<int> ammount = new List<int>();
+        List<int> price = new List<int>();
+        
+        static void Main(string[] args)
+        {
+            Console.WriteLine(MenueText());
+            string input = Console.ReadLine();
+            if (input == "1") ;
+            {
+                Add();
+            }
+        }
+        public static string MenueText()
+        {
+            String menu = "";
+
+
+            menu += "1. add to cart\n";
+
+            menu += "2. remove from cart\n";
+
+            menu += "3. show cart\n";
+
+            menu += "4. checkout\n";
+
+            menu += "5. save my cart\n";
+
+            menu += "6. exit program\n";
+
+
+            return menu;
+        }
+
+
+        public static string frontmenue()
+        {
+            String foods = "";
+
+            foods += "                     \n";
+
+            foods += "1. capuchino     2.00\n";
+
+            foods += "2. esspresso     4.00\n";
+
+            foods += "3. bagle         3.00\n";
+
+            foods += "4. salad         1.00\n";
+
+            foods += "5. black coffee  1.00\n";
+
+            foods += "6. pasta         4.00\n";
+
+
+            return foods;
+
+        }
+        public static void Add()
+        {
+            Console.WriteLine(frontmenue());
+            string input = Console.ReadLine();
+
+            if (input == "1")
+            {
+                produce.add("cappuchino")
+                price.add(2)
+            }
+            else if (input == "2")
+            {
+                produce.add("esspresso")
+                price.add(4)
+            }
+            else if (input == "3")
+            {
+                produce.add("bagle")
+                price.add(3)
+            }
+            else if (input == "4")
+            {
+                produce.add("salad")
+                price.add(1)
+            }
+            else if (input == "5")
+            {
+                produce.add("black coffee")
+                price.add(1)
+            }
+            else if (input == "6")
+            {
+                produce.add("pasta")
+                price.add(4)
+            }
+            else
+            {
+                Console.WriteLine("invalid response, please try again")
+                Add();
+            }
+            Console.WriteLine("how many do you want?")
+            string ammo = Console.ReadLine();
+            int number = Convert.ToInt32(ammo);
+            ammount.add(number)
+
+            Console.WriteLine("would you like to order anything else? Y/N")
+            string response = Console.ReadLine();
+            if( response == "N")
+            {
+                Main();
+            }
+            else
+            {
+                Add();
+            }
+        }
+        public static string RFC()
+        {
+            int index = 1;
+
+
+            foreach (string produce in produce)
+            {
+                Console.WriteLine( { index}
+                { produce}, { ammount}, { price});
+                index++;
+            }
+            Console.WriteLine("please choose one to remove by number")
+            string input = Console.ReadLine();
+            int number = int.Parse(input);
+            Console.WriteLine("are you sure you want to remove ", { produce[number - 1]}, { ammount[number - 1]}, { price[number - 1]}, "? Y/N");
+            string secondinput = Console.ReadLine();
+            if (secondinput == "Y")
+            {
+                produce.Remove(number - 1);
+                ammount.Remove(number - 1);
+                Price.Remove(number - 1);
+                Main()
+            }
+            else
+            {
+                Main()
+            }
+        }
+        public static void ShowCart()
+        {
+            int index = 1;
+
+
+            foreach (string produce in produce)
+            {
+                Console.WriteLine( { index}
+                { produce}, { ammount}, { price});
+                index++;
+            }
+            Main();
+
+        }
+        public static void Checkout()
+        {
+            int index = 1;
+            decimal total = 0.00;
+
+            foreach (string produce in produce)
+            {
+                Console.WriteLine( { index}
+                { produce}, { ammount}, { price});
+                decimal total = { total } + {price(index)} * { ammount(index)};
+
+
+                index++;
+            }
+            Console.WriteLine("estimated total = ", { total})
+            decimal tax = { total } *0.1;
+            Consile.WriteLine("tax = ", { tax})
+            decimal final = { total } + { tax};
+            Console.WriteLine("total = ",{final})
+
+            Console.WriteLine("do you have a coupon code?")
+            string code = Console.ReadLine()
+            if (code = "Student 10")
+            {
+                decimal final = { total };
+                Console. WriteLine("New Total = " { final}, "you saved ", { tax})
+            }
+            else
+            {
+                Main()
+            }
+            
+        }
+        public static string SaveMyCart()
+        {
+            string listspath = "lists.txt";
+
+            for (int i = 0; i < produce.Count; i++)
+            {
+                File.AppendAllText(listspath, produce[i] + " | " + price[i] + ammount[i] + "\n");
+
+            }
+        }
+        public static string loadmycart()
+        {
+            string listspath = "lists.txt";
+            foreach (var d in File.ReadLines(listspath))
+            {
+                produce.Add(d.Split('|')[0]);
+                price.Add(d.Split('|')[1]);
+                ammount.Add(d.Split('|')[2]);
+            }
+
+        }
+        public static string End()
+        {
+            Environment.Exit(0);
+        }
+
+    }
